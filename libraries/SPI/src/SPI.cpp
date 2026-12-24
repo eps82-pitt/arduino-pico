@@ -143,10 +143,10 @@ void SPIClassRP2040::transfer(const void *txbuf, void *rxbuf, size_t count) {
 
     // If its LSB this isn't nearly as fun, we'll just let transfer(x) do it :(
     for (size_t i = 0; i < count; i++) {
-        *rxbuff = transfer(*txbuff);
-        *rxbuff = (_spis.getBitOrder() == MSBFIRST) ? *rxbuff : _helper.reverseByte(*rxbuff);
-        txbuff++;
-        rxbuff++;
+        uint8_t ret = transfer(txbuff ? txbuff[i] : 0xFF);
+        if (rxbuff) {
+            rxbuff[i] = ret;
+        }
     }
     DEBUGSPI("SPI::transfer completed");
 }

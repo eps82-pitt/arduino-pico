@@ -42,7 +42,7 @@ static std::map<pin_size_t, Tone *> _toneMap;
 static inline bool pio_sm_get_enabled(PIO pio, uint sm) {
     check_pio_param(pio);
     check_sm_param(sm);
-    return (pio->ctrl & ~(1u << sm)) & (1 << sm);
+    return (pio->ctrl & (1u << sm)) != 0;
 }
 
 static int64_t _stopTonePIO(alarm_id_t id, void *user_data) {
