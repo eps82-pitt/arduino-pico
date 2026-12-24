@@ -411,7 +411,7 @@ bool I2S::begin() {
     int minpin, maxpin;
     if (_isOutput && _isInput) {
         minpin = std::min(std::min((int)_pinDOUT, (int)_pinDIN), (int)_pinBCLK);
-        maxpin = std::max(std::min((int)_pinDOUT, (int)_pinDIN), (int)_pinBCLK + 1);
+        maxpin = std::max(std::max((int)_pinDOUT, (int)_pinDIN), (int)_pinBCLK + 1);
     } else if (_isOutput) {
         minpin = std::min((int)_pinDOUT, (int)_pinBCLK);
         maxpin = std::max((int)_pinDOUT, (int)_pinBCLK + 1);
