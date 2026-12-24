@@ -78,7 +78,7 @@ private:
     bool _running;
     void (*_cb)();
 
-    bool _hasPeeked;
+    bool _hasPeeked = false;
     uint32_t _peekSaved;
     uint32_t _holdWord = 0;
     int _isHolding = 0;

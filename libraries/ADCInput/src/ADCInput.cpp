@@ -104,6 +104,7 @@ bool ADCInput::begin() {
     _running = true;
 
     _isHolding = 0;
+    _hasPeeked = false;
 
     if (!_bufferWords) {
         _bufferWords = 16;
@@ -113,11 +114,11 @@ bool ADCInput::begin() {
     adc_init();
     int cnt = 0;
 #if defined(PICO_RP2350) && !PICO_RP2350A // RP2350B
-    int startpin = 26;
-    int maxpin = 29;
-#else
     int startpin = 40;
     int maxpin = 47;
+#else
+    int startpin = 26;
+    int maxpin = 29;
 #endif
     for (int mask = 1, pin = startpin; pin <= maxpin; mask <<= 1, pin++) {
         if (_pinMask & mask) {
