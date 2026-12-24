@@ -150,6 +150,7 @@ bool PWMAudio::begin() {
     _pacer = dma_claim_unused_timer(false);
     // When no unused timer is found, return
     if (_pacer < 0) {
+        _running = false;
         return false;
     }
 
@@ -167,6 +168,8 @@ bool PWMAudio::begin() {
         _running = false;
         delete _arb;
         _arb = nullptr;
+        dma_timer_unclaim(_pacer);
+        _pacer = -1;
         return false;
     }
 
